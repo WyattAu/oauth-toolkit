@@ -67,16 +67,12 @@ pub enum CryptoError {
     SignatureMismatch,
 }
 
-/// Constant-time byte equality — for signature/MAC comparisons. Public
-/// within the crate so every MAC path shares one audited implementation.
+/// Constant-time byte equality for signature/MAC comparisons, via the
+/// `subtle` crate's audited implementation (the previous in-crate fold
+/// was correct but self-audited; the crate removes that burden).
 pub(crate) fn constant_time_eq(a: &[u8], b: &[u8]) -> bool {
-    if a.len() != b.len() {
-        return false;
-    }
-    a.iter()
-        .zip(b.iter())
-        .fold(0u8, |acc, (x, y)| acc | (x ^ y))
-        == 0
+    use subtle::ConstantTimeEq;
+    a.ct_eq(b).into()
 }
 
 #[cfg(test)]
