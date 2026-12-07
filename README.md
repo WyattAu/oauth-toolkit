@@ -7,7 +7,7 @@
 
 > Turnkey OAuth2/OIDC for Rust; **desktop loopback flows (RFC 8252)**, **mail-provider presets**, PKCE, crypto, scopes, CSRF, social login, JWKS validation.
 
-[![CI](https://img.shields.io/github/actions/workflow/status/WyattAu/oauth-toolkit/ci.yaml?branch=main)](https://github.com/WyattAu/oauth-toolkit/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/WyattAu/oauth-toolkit/ci.yml?branch=main)](https://github.com/WyattAu/oauth-toolkit/actions)
 
 ## Why oauth-toolkit
 
