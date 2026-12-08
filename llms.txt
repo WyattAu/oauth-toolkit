@@ -1,10 +1,10 @@
 # oauth-toolkit
 
-> . Part of the WyattAu estate: https://wyattsnotes.wyattau.com
+> Shared OAuth2/OIDC primitives: crypto, PKCE, scopes, CSRF, social login, OIDC, JWKS validation. Part of the WyattAu estate: https://wyattsnotes.wyattau.com
 
 ## Crates
 
-- [oauth-toolkit](https://docs.rs/oauth-toolkit): v?, 
+- [oauth-toolkit](https://docs.rs/oauth-toolkit): v0.4.2, Shared OAuth2/OIDC primitives: crypto, PKCE, scopes, CSRF, social login, OIDC, JWKS validation
 
 ## Docs
 
