@@ -22,7 +22,7 @@ hex = "0.4"
 base64 = "0.22"
 rand = "0.9"
 jsonwebtoken = { version = "9", features = ["use_pem"] }
-reqwest = { version = "0.13", features = ["json", "rustls"], default-features = false }
+reqwest = { version = "0.13", features = ["json", "rustls", "form", "query"], default-features = false }
 urlencoding = "2"
 shared-state = "0.1.1"
 tokio = { version = "1", features = ["rt", "sync", "time"] }
