@@ -1,0 +1,12 @@
+# oauth-toolkit
+
+> <!-- gen-agents-md v1 managed: begin (regenerate with scripts/gen-agents-md.py) --> Generated 2026-12-09 from engineering-standards/estate.yml.
+
+- [ci.yml](.github/workflows/ci.yml)
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [PATTERN_ADOPTION.md](PATTERN_ADOPTION.md)
+- [README.md](README.md)
+- [REQUIREMENTS.md](REQUIREMENTS.md)
+- [SECURITY.md](SECURITY.md)
+- [THREAT-MODEL.md](THREAT-MODEL.md)
+- [deny.toml](deny.toml)
