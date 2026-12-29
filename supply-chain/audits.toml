@@ -1,4 +1,188 @@
 
 # cargo-vet audits file
 
-[audits]
+[[audits.android_system_properties]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.1.7"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.aws-lc-rs]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.20.0"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.aws-lc-sys]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.48.0"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.base64]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.23.1"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.cmake]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.1.58"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.core-foundation]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.10.1"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.core-foundation-sys]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.8.7"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.dunce]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.5"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.jni]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.22.5"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.jni-macros]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.22.5"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.jni-sys]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.4.1"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.jni-sys-macros]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.4.1"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.jobserver]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.1.36"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.oauth-toolkit]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.5.0"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.openssl-probe]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.2.2"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.pkg-config]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.3.34"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.reqwest]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.13.5"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.rustc_version]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.4.1"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.rustls-native-certs]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.8.5"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.rustls-platform-verifier]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.7.1"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.rustls-platform-verifier-android]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.2.0"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.schannel]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.1.31"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.security-framework]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "3.7.0"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.security-framework-sys]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "2.17.0"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.semver]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.28"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.serde]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.230"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.serde_core]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.230"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.serde_derive]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.230"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.simd_cesu8]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.2.1"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.webpki-root-certs]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "1.0.12"
+notes = "fleet serde lock refresh (RS3)"
+
+[[audits.windows-link]]
+who = "WyattAu <wyatt_au@protonmail.com>"
+criteria = "safe-to-deploy"
+version = "0.100.0"
+notes = "fleet serde lock refresh (RS3)"
