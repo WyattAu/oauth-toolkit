@@ -1,7 +1,7 @@
 [package]
 exclude = ["/target"]
 name = "oauth-toolkit"
-version = "0.5.0"
+version = "0.6.0"
 edition = "2024"
 rust-version = "1.85"
 description = "Shared OAuth2/OIDC primitives: crypto, PKCE, scopes, CSRF, social login, OIDC, JWKS validation"
@@ -21,7 +21,10 @@ hmac = "0.12"
 hex = "0.4"
 base64 = "0.22"
 rand = "0.9"
-jsonwebtoken = { version = "9", features = ["use_pem"] }
+# jsonwebtoken 12: explicit backend (12 ships none by default). rust_crypto
+# over aws_lc_rs: pure-Rust chain (no aws-lc-sys cmake dep) so wasm32 targets
+# keep building, and it matches the fixed chain consumers (kiln) run.
+jsonwebtoken = { version = "12", features = ["use_pem", "rust_crypto"] }
 reqwest = { version = "0.13", features = ["json", "rustls", "form", "query"], default-features = false }
 urlencoding = "2"
 shared-state = "0.1.1"

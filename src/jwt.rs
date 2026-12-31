@@ -21,14 +21,16 @@ pub enum JwtError {
 }
 
 /// Encode a claims struct as an HS256 JWT.
+///
+/// # Errors
+/// Returns [`JwtError::Invalid`] for key-construction or signing failures.
+/// An empty secret is rejected here (jsonwebtoken 12 rejects empty HMAC
+/// keys at construction); previously it signed with the empty key.
 pub fn encode_hs256(claims: &impl Serialize, secret: &str) -> Result<String, JwtError> {
     let header = jsonwebtoken::Header::new(jsonwebtoken::Algorithm::HS256);
-    jsonwebtoken::encode(
-        &header,
-        claims,
-        &jsonwebtoken::EncodingKey::from_secret(secret.as_bytes()),
-    )
-    .map_err(|e| JwtError::Invalid(e.to_string()))
+    let key = jsonwebtoken::EncodingKey::from_secret(secret.as_bytes())
+        .map_err(|e| JwtError::Invalid(format!("bad HS256 secret: {e}")))?;
+    jsonwebtoken::encode(&header, claims, &key).map_err(|e| JwtError::Invalid(e.to_string()))
 }
 
 /// Decode and validate an HS256 JWT, returning typed claims.
@@ -47,16 +49,14 @@ pub fn decode_hs256<T: for<'de> Deserialize<'de>>(
         validation.set_audience(&[aud]);
     }
 
-    jsonwebtoken::decode::<T>(
-        token,
-        &jsonwebtoken::DecodingKey::from_secret(secret.as_bytes()),
-        &validation,
-    )
-    .map(|data| data.claims)
-    .map_err(|e| match *e.kind() {
-        jsonwebtoken::errors::ErrorKind::ExpiredSignature => JwtError::Expired,
-        _ => JwtError::Invalid(e.to_string()),
-    })
+    let key = jsonwebtoken::DecodingKey::from_secret(secret.as_bytes())
+        .map_err(|e| JwtError::Invalid(format!("bad HS256 secret: {e}")))?;
+    jsonwebtoken::decode::<T>(token, &key, &validation)
+        .map(|data| data.claims)
+        .map_err(|e| match *e.kind() {
+            jsonwebtoken::errors::ErrorKind::ExpiredSignature => JwtError::Expired,
+            _ => JwtError::Invalid(e.to_string()),
+        })
 }
 
 /// A signature-validated HS256 token without typed claims: raw header
@@ -252,6 +252,20 @@ mod tests {
         };
         let token = encode_hs256(&claims, "secret1").unwrap();
         assert!(decode_hs256::<TestClaims>(&token, "secret2", None, None).is_err());
+    }
+
+    #[test]
+    fn empty_secret_rejected_at_key_construction() {
+        // jsonwebtoken 12 rejects empty HMAC keys at construction
+        // (ErrorKind::InvalidKeyFormat). Surfaces as JwtError::Invalid,
+        // not a signed-with-nothing token.
+        let claims = TestClaims {
+            sub: "user123".into(),
+            exp: 9999999999,
+            iat: 1000000000,
+        };
+        assert!(encode_hs256(&claims, "").is_err());
+        assert!(decode_hs256::<TestClaims>("a.b.c", "", None, None).is_err());
     }
 
     #[test]

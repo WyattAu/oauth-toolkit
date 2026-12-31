@@ -3,6 +3,29 @@
 All notable changes to this project are documented here. Format: [Keep a
 Changelog](https://keepachangelog.com/); versions follow [semver](https://semver.org).
 
+## [0.6.0] - 2026-12-31
+
+### Changed
+
+- **`jsonwebtoken` 9 → 12, with the explicit `rust_crypto` backend**
+  (12 ships no default crypto backend). Unblocks consumers' RUSTSEC
+  advisories pinned through oauth-toolkit's old `^9` chain
+  (RUSTSEC-2023-0071 `rsa`, RUSTSEC-2026-0387 `crypto-bigint`,
+  RUSTSEC-2026-0620 `curve25519-dalek`): 12 + `rust_crypto` pulls the
+  fixed/patched chain (`rsa` 0.10, `crypto-bigint` 0.7, `ed25519-dalek` 3
+  / `curve25519-dalek` 5.1). `rust_crypto` chosen over `aws_lc_rs`:
+  pure-Rust (no aws-lc-sys cmake/bindgen build dep) so the wasm32 lanes
+  keep building, and it matches the chain consumers already run.
+  Public API is unchanged — consumers need only the version bump.
+- **Behavior:** empty HMAC secrets are now rejected at key construction
+  (`EncodingKey`/`DecodingKey::from_secret` return `Result` in 12);
+  surfaced as `JwtError::Invalid("bad HS256 secret: …")` from
+  `encode_hs256`/`decode_hs256` instead of silently signing/verifying
+  with the empty key. ES256/RS256 PEM handling and JWKS
+  `from_rsa_components`/`from_ec_components` calls are API-identical in
+  12 (components now take base64url `&str`, which the JWKS path already
+  passed).
+
 ## [0.3.0] - 2026-10-05
 
 ### Changed (breaking)
